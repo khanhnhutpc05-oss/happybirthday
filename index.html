@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Huyền Trăm</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+            border: 2px solid #ff9a9e;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff6b6b;
+            font-size: 3.5rem;
+            margin: 0;
+        }
+
+        .name {
+            font-size: 4rem;
+            background: -webkit-linear-gradient(#ff9a9e, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .poem {
+            margin-top: 20px;
+            font-style: italic;
+            color: #d63384;
+            font-weight: bold;
+            background: #fff0f6;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 10px 30px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: #ff4757;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="card">
+        <h1>Happy Birthday</h1>
+        <div class="name">Huyền Trăm</div>
+        
+        <div class="message">
+            Chúc mừng sinh nhật cô gái xinh đẹp!<br>
+            Tuổi mới rực rỡ, thành công và luôn hạnh phúc nhé.
+        </div>
+
+        <div class="poem">
+            "Chúc <b>Huyền</b> tuổi mới thật nhiều vui,<br>
+            Hạnh phúc <b>Trăm</b> năm mãi rạng ngời."
+        </div>
+        <br>
+        <button class="btn" onclick="celebrate()">🎂 Thổi Nến Đi 🎂</button>
+    </div>
+
+    <script>
+        // Hiệu ứng pháo giấy (Confetti)
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let pieces = [];
+        const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+
+        function update() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach((p, i) => {
+                p.y += p.speed;
+                p.rotation += p.rotationSpeed;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.y > canvas.height) pieces[i].y = -10;
+            });
+            requestAnimationFrame(update);
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 150; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 10 + 5,
+                    speed: Math.random() * 5 + 2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 0.2 - 0.1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function celebrate() {
+            createConfetti();
+            alert("🎉 Chúc Huyền Trăm sinh nhật vui vẻ! 🎉");
+            // Bạn có thể thêm link nhạc ở đây nếu muốn
+        }
+
+        // Chạy hiệu ứng ngay khi mở
+        update();
+        
+        // Resize canvas khi đổi kích thước màn hình
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
